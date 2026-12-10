@@ -212,6 +212,13 @@
   .grupo .gh h3{color:#fff}
   .grupo .gh p{color:#b9c6dc;font-size:15px;margin-top:6px;max-width:760px}
   .viewers.tres{grid-template-columns:repeat(3,1fr)}
+  .viewer.destacado{margin-top:28px;display:grid;grid-template-columns:1.6fr 1fr;align-items:stretch}
+  .viewer.destacado .stage{aspect-ratio:auto;min-height:360px}
+  .viewer.destacado .b{padding:28px 28px 30px;display:flex;flex-direction:column;justify-content:center}
+  .viewer.destacado h3{font-size:24px}
+  .viewer.destacado ul{margin:12px 0 0 18px;color:#b9c6dc;font-size:15px}
+  .viewer .pronto{position:absolute;left:16px;bottom:16px;background:rgba(14,34,64,.85);color:#fff;font-family:"Outfit";font-size:14px;padding:8px 14px;border-radius:999px}
+  @media (max-width:860px){.viewer.destacado{grid-template-columns:1fr}.viewer.destacado .stage{min-height:0;aspect-ratio:16/10}}
   .viewer .loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#b9c6dc;font-family:"Outfit";font-size:15px}
 
   @media (max-width:960px){
@@ -499,6 +506,18 @@
       </div>
       </div>
     </div>
+    <!-- Tanque de 2.000 m³ (TK705) en 3DGS. Para activarlo: poner el id de la escena de superspl.at en
+         data-gs (ej. data-gs="0e39cd4e"); el script arma el botón «Recorrer en 3D» y el link de pantalla completa. -->
+    <div class="viewer destacado" id="tk705" data-gs="de673ef4">
+      <div class="stage" id="gs-tk705">
+        <img src="media/gs-tk705.jpg" alt="Gemelo digital 3DGS de un tanque de combustible de 2.000 m³ con su escalera" loading="lazy">
+        <span class="pronto">Muy pronto, recorrible desde acá</span>
+      </div>
+      <div class="b"><div class="k">Gemelo digital · Industria</div><h3>Un tanque de 2.000 m³, recorrible desde el navegador</h3>
+        <p>Escáner láser, dron y cámara: el tanque por fuera, por dentro y con su techo flotante, en 3D fotorrealista.</p>
+        <ul><li>Caminá alrededor del tanque y subí la escalera.</li><li>Puntos de interés marcados: válvulas, accesos.</li><li>Ideal para inducciones y prácticas de seguridad sin ir a la planta.</li></ul>
+      </div>
+    </div>
     <div class="viewers tres">
       <div class="viewer">
         <div class="stage" id="malla">
@@ -589,6 +608,17 @@ function cargarVisor(id,url){
   f.src=url; f.title='Visor 3D'; f.allow='autoplay; fullscreen; xr-spatial-tracking'; f.allowFullscreen=true;
   st.innerHTML='<div class="loading">Cargando el visor 3D…</div>'; st.appendChild(f);
 }
+// Tarjeta destacada del tanque: se activa sola cuando data-gs tiene el id de superspl.at.
+(function(){
+  var c=document.getElementById('tk705'); if(!c) return;
+  var id=(c.getAttribute('data-gs')||'').trim(); if(!/^[0-9a-f]{6,}$/.test(id)) return;
+  var st=document.getElementById('gs-tk705'); var p=st.querySelector('.pronto'); if(p) p.remove();
+  var b=document.createElement('button'); b.className='play'; b.type='button';
+  b.innerHTML='<span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>Recorrer el tanque en 3D</span>';
+  b.onclick=function(){cargarVisor('gs-tk705','https://superspl.at/s?id='+id)}; st.appendChild(b);
+  var a=document.createElement('a'); a.className='alt'; a.href='https://superspl.at/scene/'+id; a.target='_blank'; a.rel='noopener';
+  a.textContent='Abrir en pantalla completa ↗'; c.querySelector('.b').appendChild(a);
+})();
 </script>
 </body>
 </html>
